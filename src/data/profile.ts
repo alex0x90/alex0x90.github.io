@@ -40,7 +40,7 @@ My path took me from the SOC, through threat hunting and incident response at a 
 More recently I have been working with AI agents, from both sides. I look at what an agent can reach, which tools and data it is trusted with, and how an attacker could turn it against its owner through prompt injection or over-broad permissions. I also build with LLMs myself: my TI feed uses one to summarize new threats and map them to MITRE ATT&CK.
 
 ## What I do
-- **Linux**: kernel visibility with eBPF, and detection for rootkits that hide there
+- **Linux**: kernel visibility with eBPF, and detecting malicious activity
 - **Windows**: Active Directory attack paths (CRTP) and purple team exercises
 - **Cloud**: AWS posture reviews across IAM, S3, EC2, RDS and Bedrock
 - **AI agents**: reviewing what agents can reach, and how they can be misused
