@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,11 +9,11 @@
       content="Alex Elbaum (alex0x90): security researcher in Jerusalem, working across Linux, Windows, cloud and AI agents."
     />
     <script>
-      // Apply the saved or system theme before first paint to avoid a flash.
+      // Apply the saved theme or default to dark before first paint to avoid a flash.
       try {
         var t = localStorage.getItem('theme');
         if (t !== 'dark' && t !== 'light') {
-          t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          t = 'dark';
         }
         document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}

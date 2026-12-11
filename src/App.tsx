@@ -18,11 +18,11 @@ const LANG_LABEL: Record<FileLang, string> = {
   sh: 'Shell Script',
 };
 
-// index.html sets data-theme before first paint (saved choice or system preference).
+// index.html sets data-theme before first paint (saved choice or dark by default).
 const getInitialTheme = (): Theme => {
   const current = document.documentElement.getAttribute('data-theme');
   if (current === 'dark' || current === 'light') return current;
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  return 'dark';
 };
 
 export const App: React.FC = () => {
