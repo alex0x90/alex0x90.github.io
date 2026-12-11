@@ -1,3 +1,5 @@
+import portraitUrl from '../assets/alex-elbaum-8bit.png';
+
 export type Theme = 'dark' | 'light';
 
 export type FileLang = 'md' | 'json' | 'sh';
@@ -12,8 +14,7 @@ export interface PortfolioFile {
 export const PROFILE = {
   name: 'Alex Elbaum',
   handle: 'alex0x90',
-  years: 8,
-  photoUrl: 'https://avatars.githubusercontent.com/u/9518823?v=4',
+  photoUrl: portraitUrl,
   focus: ['Linux', 'Windows', 'Cloud', 'AI agents'],
   links: {
     github: 'https://github.com/alex0x90',
@@ -22,15 +23,17 @@ export const PROFILE = {
   },
 };
 
+export const WHOAMI = `${PROFILE.name}: Cybersecurity specialist, defending and protecting systems across ${PROFILE.focus.join(', ')}`;
+
 export const PROJECTS = [
   { name: 'TI', summary: 'automated threat intel feed', url: 'https://alex0x90.github.io/TI/' },
   { name: 'hide_ebpf', summary: 'eBPF syscall-rewriting research', url: 'https://github.com/alex0x90/hide_ebpf' },
 ];
 
 const README = `# Alex Elbaum
-> Security researcher · ${PROFILE.years} years in cybersecurity
+> Cybersecurity researcher
 
-I have spent the last ${PROFILE.years} years in cybersecurity, defending and protecting many kinds of systems: corporate networks, Linux and Windows servers, cloud environments and, more recently, AI agents.
+I work in cybersecurity, defending and protecting many kinds of systems: corporate networks, Linux and Windows servers, cloud environments and, more recently, AI agents.
 
 My path took me from the SOC, through threat hunting and incident response at a bank, to security research. Along the way I learned that good defence starts with understanding the attack. So I study how real techniques work, then turn what I find into detections, hardening and tools that teams can rely on every day.
 
@@ -48,7 +51,8 @@ Open to consulting. Open [contact.sh](contact.sh), or type \`contact\` in the te
 ## Off the clock
 I am a skipper. When I am not at a keyboard, I am out on the water at the helm of a sailboat.
 
-Based in Jerusalem · English, Hebrew, Russian
+Based in Jerusalem
+Languages: English, Russian, Hebrew
 `;
 
 const PROJECTS_JSON = `[

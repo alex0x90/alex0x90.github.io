@@ -10,6 +10,7 @@ interface Token {
 interface CodeViewProps {
   content: string;
   lang: FileLang;
+  startLineNumber?: number;
   /** Called for links that point at another portfolio file (e.g. "contact.sh"). */
   onOpenFile: (name: string) => void;
 }
@@ -103,7 +104,7 @@ const HIGHLIGHTERS: Record<FileLang, (line: string) => Token[]> = {
   sh: shellLine,
 };
 
-export const CodeView: React.FC<CodeViewProps> = ({ content, lang, onOpenFile }) => {
+export const CodeView: React.FC<CodeViewProps> = ({ content, lang, startLineNumber = 1, onOpenFile }) => {
   const lines = content.replace(/\n$/, '').split('\n');
   const highlight = HIGHLIGHTERS[lang];
 
@@ -112,7 +113,7 @@ export const CodeView: React.FC<CodeViewProps> = ({ content, lang, onOpenFile })
       {lines.map((line, i) => (
         <div key={i} className="code-line">
           <span className="line-number" aria-hidden="true">
-            {i + 1}
+            {i + startLineNumber}
           </span>
           <code>
             {line === ''

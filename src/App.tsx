@@ -31,6 +31,7 @@ export const App: React.FC = () => {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const editorRef = useRef<HTMLDivElement | null>(null);
   const active = FILES.find((f) => f.id === activeId) ?? FILES[0];
+  const [readmeName, readmeRole, ...remainingLines] = active.content.split('\n');
   const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
 
   useEffect(() => {
@@ -112,7 +113,7 @@ export const App: React.FC = () => {
               <img src={PROFILE.photoUrl} alt="" width={36} height={36} />
               <div>
                 <strong>{PROFILE.name}</strong>
-                <span>{PROFILE.years} years in security</span>
+                <span>@{PROFILE.handle}</span>
               </div>
             </div>
           </aside>
@@ -157,7 +158,37 @@ export const App: React.FC = () => {
               aria-labelledby={`tab-${active.id}`}
               tabIndex={0}
             >
-              <CodeView content={active.content} lang={active.lang} onOpenFile={openFile} />
+              {active.id === 'readme' ? (
+                <div className="readme">
+                  <div className="readme-header">
+                    <CodeView content={`${readmeName}\n${readmeRole}`} lang={active.lang} onOpenFile={openFile} />
+                    <a
+                      className="readme-portrait"
+                      href={PROFILE.links.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`View ${PROFILE.name} on GitHub`}
+                    >
+                      <img
+                        src={PROFILE.photoUrl}
+                        alt={`8-bit portrait of ${PROFILE.name} based on his GitHub photo`}
+                        width={260}
+                        height={260}
+                      />
+                    </a>
+                  </div>
+                  <div className="readme-body">
+                    <CodeView
+                      content={remainingLines.join('\n')}
+                      lang={active.lang}
+                      startLineNumber={3}
+                      onOpenFile={openFile}
+                    />
+                  </div>
+                </div>
+              ) : (
+                <CodeView content={active.content} lang={active.lang} onOpenFile={openFile} />
+              )}
             </div>
 
             <Terminal onOpenFile={openFile} onTheme={setTheme} />
@@ -169,7 +200,6 @@ export const App: React.FC = () => {
             <GitBranch size={12} aria-hidden="true" />
             main
           </span>
-          <span>{PROFILE.years} yrs</span>
           <span className="status-focus">{PROFILE.focus.join(' · ')}</span>
           <span className="status-right">{LANG_LABEL[active.lang]}</span>
           <span>UTF-8</span>

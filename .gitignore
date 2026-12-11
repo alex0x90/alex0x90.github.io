@@ -6,3 +6,6 @@ dist/
 .env.*
 !.env.example
 output/
+/AGENTS.md
+/src/assets/README.md
+/src/assets/alex-elbaum-github.jpg

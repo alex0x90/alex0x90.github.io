@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FILES, PROFILE, PROJECTS, type Theme } from '../data/profile';
+import { FILES, PROFILE, PROJECTS, WHOAMI, type Theme } from '../data/profile';
 
 interface TerminalLine {
   kind: 'cmd' | 'out' | 'err';
@@ -13,8 +13,6 @@ interface TerminalProps {
 }
 
 const PROMPT = `${PROFILE.handle}@0x90:~$`;
-
-const WHOAMI = `${PROFILE.name}: ${PROFILE.years} years in cybersecurity, defending and protecting systems across ${PROFILE.focus.join(', ')}`;
 
 const HELP: TerminalLine[] = [
   ['whoami', 'who I am'],
