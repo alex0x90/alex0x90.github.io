@@ -4,8 +4,6 @@ import { CodeView } from './components/CodeView';
 import { Terminal } from './components/Terminal';
 import { FILES, PROFILE, type FileLang, type Theme } from './data/profile';
 
-const THEME_STORAGE_KEY = 'theme';
-
 const FILE_ICONS: Record<FileLang, typeof FileText> = {
   md: FileText,
   json: Braces,
@@ -18,15 +16,8 @@ const LANG_LABEL: Record<FileLang, string> = {
   sh: 'Shell Script',
 };
 
-// index.html sets data-theme before first paint (saved choice or dark by default).
-const getInitialTheme = (): Theme => {
-  const current = document.documentElement.getAttribute('data-theme');
-  if (current === 'dark' || current === 'light') return current;
-  return 'dark';
-};
-
 export const App: React.FC = () => {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [theme, setTheme] = useState<Theme>('dark');
   const [activeId, setActiveId] = useState(FILES[0].id);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const editorRef = useRef<HTMLDivElement | null>(null);
@@ -36,11 +27,6 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Storage can be unavailable (private mode); the theme still applies for this visit.
-    }
   }, [theme]);
 
   useEffect(() => {
